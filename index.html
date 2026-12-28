@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email AI Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">📧</div>
+                <div class="brand-text">
+                    <h1>Email AI</h1>
+                    <p>Automatically sort your emails</p>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <label for="fileUpload" class="file-label">Choose File</label>
+                <input type="file" id="fileUpload" accept=".csv,.txt">
+                <button class="upload-btn" onclick="uploadFile()">Upload File</button>
+            </div>
+
+            <ul class="menu">
+                <li class="menuItem active" onclick="setActive(this); filterEmails('All')">
+                    <span class="left"><span class="icon">📥</span> All</span>
+                    <span class="count" id="allCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('OTP')">
+                    <span class="left"><span class="icon">🔢</span> OTP</span>
+                    <span class="count" id="otpCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Banking')">
+                    <span class="left"><span class="icon">🏦</span> Banking</span>
+                    <span class="count" id="bankCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Security')">
+                    <span class="left"><span class="icon">🛡️</span> Security</span>
+                    <span class="count" id="secCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Work')">
+                    <span class="left"><span class="icon">💼</span> Work</span>
+                    <span class="count" id="workCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Education')">
+                    <span class="left"><span class="icon">🎓</span> Education</span>
+                    <span class="count" id="eduCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Travel')">
+                    <span class="left"><span class="icon">✈️</span> Travel</span>
+                    <span class="count" id="travelCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Promotion')">
+                    <span class="left"><span class="icon">🏷️</span> Promotion</span>
+                    <span class="count" id="promoCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Personal')">
+                    <span class="left"><span class="icon">👤</span> Personal</span>
+                    <span class="count" id="personalCount">0</span>
+                </li>
+
+                <li class="menuItem" onclick="setActive(this); filterEmails('Spam')">
+                    <span class="left"><span class="icon">🚫</span> Spam</span>
+                    <span class="count" id="spamCount">0</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Inbox</h2>
+            </div>
+
+            <div class="controls">
+                <input
+                    type="text"
+                    id="searchBox"
+                    class="searchBox"
+                    placeholder="Search emails..."
+                    onkeyup="searchEmail()"
+                >
+
+                <textarea
+                    id="emailText"
+                    class="emailInput"
+                    placeholder="Enter email text"
+                ></textarea>
+
+                <button class="categorizeBtn" onclick="predictEmail()">Categorize Email</button>
+            </div>
+
+            <div class="inbox-panel">
+                <div class="inbox-header">
+                    <span>Inbox</span>
+                    <span id="visibleCount">0 emails</span>
+                </div>
+                <div id="emailList" class="emailList"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

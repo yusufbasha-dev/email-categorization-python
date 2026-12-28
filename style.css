@@ -1,0 +1,337 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #07122b, #091638);
+    color: #ffffff;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background: rgba(7, 16, 40, 0.95);
+    border-right: 1px solid rgba(114, 137, 255, 0.15);
+    padding: 22px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #5b6cff, #b14cff);
+    box-shadow: 0 6px 18px rgba(117, 93, 255, 0.35);
+    font-size: 14px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #d7b4ff;
+}
+
+.brand-text p {
+    margin: 6px 0 0;
+    color: #93a1c6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.upload-section {
+    margin-bottom: 24px;
+}
+
+#fileUpload {
+    display: none;
+}
+
+.file-label,
+.upload-btn,
+.categorizeBtn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.file-label {
+    width: 100%;
+    text-align: center;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #5a5cff, #b63fff);
+    margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(129, 91, 255, 0.28);
+}
+
+.upload-btn {
+    width: 100%;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #0dbb8a, #18b6d6);
+    box-shadow: 0 10px 24px rgba(26, 182, 178, 0.22);
+}
+
+.file-label:hover,
+.upload-btn:hover,
+.categorizeBtn:hover {
+    transform: translateY(-2px) scale(1.01);
+    opacity: 0.96;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+    color: #cdd7ff;
+    cursor: pointer;
+    transition: background 0.22s ease, transform 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.menuItem .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menuItem .icon {
+    width: 20px;
+    text-align: center;
+}
+
+.menuItem:hover {
+    background: rgba(90, 108, 255, 0.13);
+    transform: translateX(6px);
+    color: #ffffff;
+}
+
+.menuItem.active {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(160, 179, 255, 0.08);
+    color: #ffffff;
+}
+
+.count {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #2d3d61;
+    color: #e9efff;
+    font-size: 13px;
+}
+
+.main {
+    flex: 1;
+    padding: 28px 30px;
+}
+
+.topbar h2 {
+    margin: 0 0 16px;
+    font-size: 28px;
+}
+
+.controls {
+    margin-bottom: 22px;
+}
+
+.searchBox,
+.emailInput {
+    width: 100%;
+    border: 1px solid rgba(126, 145, 255, 0.12);
+    outline: none;
+    background: #1b2944;
+    color: white;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox::placeholder,
+.emailInput::placeholder {
+    color: #9fb0d5;
+}
+
+.searchBox:focus,
+.emailInput:focus {
+    border-color: rgba(113, 137, 255, 0.5);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    transform: translateY(-1px);
+}
+
+.searchBox {
+    margin-bottom: 16px;
+}
+
+.emailInput {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.categorizeBtn {
+    margin-top: 16px;
+    padding: 14px 22px;
+    background: linear-gradient(90deg, #5c66ff, #7b58ff);
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.22);
+}
+
+.inbox-panel {
+    background: rgba(10, 24, 63, 0.7);
+    border: 1px solid rgba(120, 138, 255, 0.12);
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 420px;
+}
+
+.inbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 22px;
+    border-bottom: 1px solid rgba(120, 138, 255, 0.12);
+    color: #dfe7ff;
+    font-size: 16px;
+}
+
+.emailList {
+    padding: 18px;
+}
+
+.emailCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #1b2944;
+    border: 1px solid rgba(137, 155, 255, 0.08);
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.35s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.emailCard:hover {
+    transform: translateY(-2px);
+    background: #223353;
+    box-shadow: 0 8px 20px rgba(32, 53, 98, 0.35);
+}
+
+.emailContent {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.emailText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge.OTP { background: rgba(73, 140, 255, 0.18); color: #87b2ff; }
+.badge.Banking { background: rgba(52, 211, 153, 0.18); color: #7ef2c7; }
+.badge.Security { background: rgba(255, 85, 85, 0.18); color: #ff9c9c; }
+.badge.Work { background: rgba(252, 211, 77, 0.18); color: #ffd873; }
+.badge.Education { background: rgba(196, 181, 253, 0.2); color: #d7c8ff; }
+.badge.Travel { background: rgba(45, 212, 191, 0.18); color: #7ef5e5; }
+.badge.Promotion { background: rgba(251, 146, 60, 0.18); color: #ffbe7f; }
+.badge.Personal { background: rgba(244, 114, 182, 0.18); color: #ffb2d7; }
+.badge.Spam { background: rgba(239, 68, 68, 0.18); color: #ff9999; }
+
+.deleteBtn {
+    border: none;
+    background: #ff5252;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.deleteBtn:hover {
+    transform: scale(1.04);
+    opacity: 0.95;
+}
+
+.emptyState {
+    color: #93a1c6;
+    padding: 18px 4px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .emailCard {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
